@@ -14,6 +14,7 @@ import FaqView          from './views/FaqView.vue'
 import AccountView      from './views/AccountView.vue'
 import NewsView         from './views/NewsView.vue'
 import NewsDetailView   from './views/NewsDetailView.vue'
+import PolicyView       from './views/PolicyView.vue'
 import '@/assets/base.css'
 import '@/assets/rich-text.css'
 import { vTypewriter } from './directives/typewriter'
@@ -29,6 +30,7 @@ const router = createRouter({
     { path: '/lua-nha-xa-100-to-tam',     component: PureSilkView,      name: 'pure-silk' },
     { path: '/lua-nha-xa-100-to-tam/:id', component: FabricDetailView,  name: 'pure-silk-detail' },
     { path: '/faq',            component: FaqView,           name: 'faq' },
+    { path: '/chinh-sach-:slug(bao-mat|doi-tra|thanh-toan|van-chuyen)', component: PolicyView, name: 'policy' },
     { path: '/tai-khoan',      component: AccountView,       name: 'account' },
     { path: '/tin-tuc',           component: NewsView,          name: 'news' },
     { path: '/tin-tuc/:slug',     component: NewsDetailView,    name: 'news-detail' },

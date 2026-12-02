@@ -59,7 +59,7 @@ const FALLBACK = {
     },
     {
       question: 'Chính sách đổi trả như thế nào?',
-      answer: 'Hà Hoạt Silk hỗ trợ đổi trả trong vòng 7 ngày kể từ ngày nhận hàng với điều kiện sản phẩm chưa qua sử dụng, còn nguyên tag và bao bì. Riêng sản phẩm may theo số đo cá nhân sẽ không áp dụng đổi trả, ngoại trừ trường hợp lỗi từ phía nhà sản xuất.',
+      answer: 'Hà Hoạt Silk hỗ trợ đổi trả trong vòng 3 ngày kể từ khi nhận hàng đối với sản phẩm giao sai màu so với đơn đặt hàng, bị lỗi dệt hoặc lỗi màu từ nhà sản xuất. Sản phẩm cần còn nguyên vẹn, chưa giặt, chưa qua sử dụng, còn đầy đủ tem mác và bao bì; phí vận chuyển đổi trả do shop chịu. Riêng sản phẩm may theo số đo cá nhân không áp dụng đổi trả, ngoại trừ trường hợp lỗi từ phía nhà sản xuất. Chi tiết xem tại trang Chính sách đổi trả.',
     },
   ],
 }

@@ -30,7 +30,7 @@
         <div class="footer-col">
           <h4 class="col-title">HỖ TRỢ KHÁCH HÀNG</h4>
           <p class="contact-line">(+84)08 66666 201</p>
-          <p class="contact-line">hahoatsilk@gmail.com</p>
+          <p class="contact-line">silkhahoat@gmail.com</p>
           <p class="contact-line">Làng nghề Nha Xá, Duy Tân, Ninh Bình</p>
         </div>
 
@@ -60,7 +60,7 @@
         <div class="footer-col">
           <h4 class="col-title">THEO DÕI HÀ HOẠT SILK</h4>
           <div class="social-links">
-            <a href="https://facebook.com/hahoatsilk" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn">
+            <a href="https://www.facebook.com/hahoatsilk.nhaxa" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
               </svg>

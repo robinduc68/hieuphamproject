@@ -200,6 +200,26 @@
           </button>
         </div>
       </div>
+
+      <!-- ── 4 trang chính sách ở chân trang ───────────────────────────── -->
+      <div v-for="p in POLICIES" :key="p.slug" class="card form-section">
+        <div class="section-title">Trang “{{ p.label }}”</div>
+        <p class="form-hint" style="margin-bottom:14px">
+          Mở từ chân trang website, đường dẫn <strong>/chinh-sach-{{ p.slug }}</strong>.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Tiêu đề trang</label>
+          <input v-model="policyPages[p.slug].title" class="form-input" :placeholder="p.label" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nội dung</label>
+          <RichTextEditor v-model="policyPages[p.slug].content" :min-height="260"
+                          placeholder="Soạn nội dung chính sách — có thể thêm tiêu đề, in đậm, danh sách..." />
+        </div>
+        <button class="btn btn-primary" :disabled="saving.policy_pages || !canEdit" @click="save('policy_pages', policyPages)">
+          {{ saving.policy_pages ? 'Đang lưu...' : 'Lưu ' + p.label.toLowerCase() }}
+        </button>
+      </div>
     </template>
   </div>
 </template>
@@ -268,6 +288,15 @@ function moveFaq(i, delta) {
   ;[items[i], items[j]] = [items[j], items[i]]
 }
 
+// 4 trang chính sách — chung một key 'policy_pages' = {slug: {title, content}}
+const POLICIES = [
+  { slug: 'bao-mat',    label: 'Chính sách bảo mật' },
+  { slug: 'doi-tra',    label: 'Chính sách đổi trả' },
+  { slug: 'thanh-toan', label: 'Chính sách thanh toán' },
+  { slug: 'van-chuyen', label: 'Chính sách vận chuyển' },
+]
+const policyPages = ref(Object.fromEntries(POLICIES.map(p => [p.slug, { title: p.label, content: '' }])))
+
 const articleGuides = [
   {
     key: 'measure_guide',
@@ -327,6 +356,11 @@ onMounted(async () => {
         answer:   it.answer   ?? '',
       })),
     }
+
+    policyPages.value = Object.fromEntries(POLICIES.map(p => [p.slug, {
+      title:   data.policy_pages?.[p.slug]?.title   ?? p.label,
+      content: data.policy_pages?.[p.slug]?.content ?? '',
+    }]))
   } catch (e) {
     toast.error('Lỗi tải cấu hình: ' + e)
   } finally {
