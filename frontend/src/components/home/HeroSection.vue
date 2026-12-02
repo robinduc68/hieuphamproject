@@ -33,8 +33,16 @@ import { useSiteSettings } from '@/composables/useSiteSettings'
 
 const { settings } = useSiteSettings()
 
-const videoSrc = computed(() => settings.value.hero_video?.url    || '/videos/hero.webm')
-const poster   = computed(() => settings.value.hero_video?.poster || '/videos/hero-poster.jpg')
+// Desktop (≥768px) dùng video riêng khi admin vẫn để video mặc định; mobile giữ hero.webm/.mp4.
+// Admin tải video khác ở trang quản trị thì video đó áp dụng cho cả hai.
+const DEFAULT_VIDEO = '/videos/hero.webm'
+const desktopMq = typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)') : null
+const isDesktop = ref(!!desktopMq?.matches)
+const onMq = e => { isDesktop.value = e.matches }
+const useDesktopVideo = computed(() => isDesktop.value && (settings.value.hero_video?.url || DEFAULT_VIDEO) === DEFAULT_VIDEO)
+
+const videoSrc = computed(() => useDesktopVideo.value ? '/videos/hero-desktop.mp4' : (settings.value.hero_video?.url || DEFAULT_VIDEO))
+const poster   = computed(() => useDesktopVideo.value ? '/videos/hero-desktop-poster.jpg' : (settings.value.hero_video?.poster || '/videos/hero-poster.jpg'))
 // Video .webm → thử bản .mp4 cùng tên trước (public/videos/hero.mp4)
 const mp4Src   = computed(() => /\.webm$/i.test(videoSrc.value) ? videoSrc.value.replace(/\.webm$/i, '.mp4') : null)
 
@@ -61,8 +69,10 @@ onMounted(() => {
   tryPlay()
   GESTURES.forEach(e => window.addEventListener(e, tryPlay, { passive: true }))
   document.addEventListener('visibilitychange', onVisible)
+  desktopMq?.addEventListener('change', onMq)
 })
 onUnmounted(() => {
+  desktopMq?.removeEventListener('change', onMq)
   GESTURES.forEach(e => window.removeEventListener(e, tryPlay))
   document.removeEventListener('visibilitychange', onVisible)
 })
