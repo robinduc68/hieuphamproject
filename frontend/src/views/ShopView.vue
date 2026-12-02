@@ -428,12 +428,12 @@ function formatPrice(price) {
   box-shadow: 0 8px 24px rgba(0,0,0,.12);
 }
 
-/* Có ảnh thật: nền trong suốt, ảnh co vừa khung theo tỷ lệ gốc, không cắt */
+/* Có ảnh thật: ảnh phủ kín khung 2:3 (cắt phần thừa, căn giữa) */
 .product-img-wrap.has-photo { background: transparent; }
 .product-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 .product-img-placeholder {

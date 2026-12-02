@@ -371,11 +371,10 @@ onUnmounted(() => {
   margin-top: -5.2vw;
   margin-left: calc(4vw - 60px);
 }
-.img-2 {                                   /* trái dưới: tràn mép trái, đỉnh ≈ 51vh */
-  width: 22.5vw;
-  aspect-ratio: 3 / 5;
-  margin-left: calc(-5.5vw - 60px);
-  margin-bottom: calc(49vh - 56px - 37.5vw);
+.img-2 {                                   /* trái dưới: nằm trọn trong màn hình, thấy đủ 4 góc bo */
+  width: min(22.5vw, 40vh);                /* màn thấp → thu nhỏ để không tràn đáy */
+  aspect-ratio: 3 / 4;                     /* đúng tỷ lệ gốc ảnh quote-2 (600×800) */
+  margin-left: calc(2vw - 60px);           /* cách mép trái 2vw */
 }
 
 /* Cột phải */
