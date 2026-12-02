@@ -137,7 +137,7 @@ function setupDesktop() {
     },
   })
 
-  /* Chữ: MỜ (opacity .5) → RÕ dần từng ký tự (không phải trống rồi hiện ra).
+  /* Chữ: MỜ (opacity .25) → RÕ dần từng ký tự (không phải trống rồi hiện ra).
      stagger = nhịp giữa 2 ký tự, duration = thời gian 1 ký tự sáng lên.
      duration < stagger×7 → mỗi lúc chỉ ~7 ký tự đang sáng ⇒ sóng chạy theo ký tự.
 
@@ -150,7 +150,7 @@ function setupDesktop() {
   const ENTRY_RATIO = 0.15                     // % ký tự chạy trong đoạn giao nhau
   const WAVE_DELAY = 0.4                       // chữ bắt đầu muộn hơn nền (~29% đoạn giao nhau)
   const cut = Math.ceil(chars.length * ENTRY_RATIO)
-  const CHAR = { opacity: 0.5, duration: 0.12, stagger: 0.014 }
+  const CHAR = { opacity: 0.25, duration: 0.12, stagger: 0.014 }   // chữ chưa đọc mờ 25% (như mobile)
   entry.from(chars.slice(0, cut), { ...CHAR }, WAVE_DELAY)
   /* Nền (lớp chung) xám → maroon. fromTo vì đầu range chắc chắn là #DEDEDE
      (NewArrivals vừa chuyển tới màu này). */
