@@ -34,7 +34,7 @@ import { useSiteSettings } from '@/composables/useSiteSettings'
 const { settings } = useSiteSettings()
 
 // Admin để video mặc định ('/videos/hero.webm' — chỉ là mốc, file không còn) thì
-// desktop (≥768px) chạy hero-desktop-v2 (16:9), mobile chạy hero-mobile (1080×1244, khớp khung 115.2vw).
+// desktop (≥768px) chạy hero-desktop-v2 (16:9), mobile chạy hero-mobile-v2 (1080×1244, khớp khung 115.2vw).
 // Admin tải video khác ở trang quản trị thì video đó áp dụng cho cả hai.
 const DEFAULT_VIDEO = '/videos/hero.webm'
 const desktopMq = typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)') : null
@@ -43,10 +43,10 @@ const onMq = e => { isDesktop.value = e.matches }
 const isDefault = computed(() => (settings.value.hero_video?.url || DEFAULT_VIDEO) === DEFAULT_VIDEO)
 
 const videoSrc = computed(() => isDefault.value
-  ? (isDesktop.value ? '/videos/hero-desktop-v2.mp4' : '/videos/hero-mobile.mp4')
+  ? (isDesktop.value ? '/videos/hero-desktop-v2.mp4' : '/videos/hero-mobile-v2.mp4')
   : settings.value.hero_video.url)
 const poster   = computed(() => isDefault.value
-  ? (isDesktop.value ? '/videos/hero-desktop-v2-poster.jpg' : '/videos/hero-mobile-poster.jpg')
+  ? (isDesktop.value ? '/videos/hero-desktop-v2-poster.jpg' : '/videos/hero-mobile-v2-poster.jpg')
   : (settings.value.hero_video?.poster || undefined))
 // Video .webm → thử bản .mp4 cùng tên trước (public/videos/hero.mp4)
 const mp4Src   = computed(() => /\.webm$/i.test(videoSrc.value) ? videoSrc.value.replace(/\.webm$/i, '.mp4') : null)
