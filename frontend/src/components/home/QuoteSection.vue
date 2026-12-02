@@ -182,10 +182,12 @@ function setupDesktop() {
   tl.from('.center-inner', { y: () => -topOffset(), duration: 0.85 }, 0)
   /* Hình: KHÔNG fade – luôn opacity 1, nằm sẵn dưới mép section (overflow:hidden che),
      scroll thì trượt thẳng từ dưới lên đúng chỗ.
-     y phải > 1 viewport: img-3 có margin-top -80 nên đỉnh nó nằm TRÊN mép section,
-     lấy 0.9vh là chưa đủ đẩy khỏi màn → nó lấp ló sẵn từ đầu. +160 cho dư. */
+     Mỗi ảnh xuất phát NGAY DƯỚI mép dưới màn hình (tính theo vị trí riêng của nó)
+     ⇒ vừa cuộn là ảnh trồi lên luôn, không phải cuộn "chạy không" một đoạn.
+     offsetTop (không tính transform) ⇒ đo đúng cả khi GSAP đang đẩy ảnh. */
+  const docTop = el => { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.offsetTop; return t }
   tl.from('.img', {
-    y: () => window.innerHeight + 160,
+    y: (i, el) => Math.max(0, window.innerHeight - (docTop(el) - docTop(sectionEl.value))) + 4,
     duration: 0.85,
     stagger: 0.12,
   }, 0)
