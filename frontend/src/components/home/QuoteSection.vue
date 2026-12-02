@@ -374,7 +374,8 @@ onUnmounted(() => {
 .img-2 {                                   /* trái dưới: nằm trọn trong màn hình, thấy đủ 4 góc bo */
   width: min(22.5vw, 40vh);                /* màn thấp → thu nhỏ để không tràn đáy */
   aspect-ratio: 3 / 4;                     /* đúng tỷ lệ gốc ảnh quote-2 (600×800) */
-  margin-left: calc(2vw - 60px);           /* cách mép trái 2vw */
+  margin-left: -60px;                      /* sát mép trái màn hình (bù padding section) */
+  border-radius: 0 16px 16px 0;            /* chỉ bo 2 góc phía trong */
 }
 
 /* Cột phải */
