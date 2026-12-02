@@ -419,6 +419,15 @@ function addToCart() {
 }
 .fd-fabric :deep(> *:last-child) { margin-bottom: 0; }
 
+/* Khăn: giá cách mô tả xa hơn, các dòng mô tả sát nhau hơn (trang vải giữ nguyên) */
+.fd-page--scarf .fd-price { margin-bottom: 16px; }
+.fd-page--scarf .fd-fabric :deep(ul li),
+.fd-page--scarf .fd-fabric :deep(ol li),
+.fd-page--scarf .fd-fabric :deep(p),
+.fd-page--scarf .fd-fabric :deep(ul),
+.fd-page--scarf .fd-fabric :deep(ol) { margin-bottom: 5px; }
+.fd-page--scarf .fd-specs li { margin-bottom: 5px; }
+
 .fd-links { display: flex; justify-content: flex-start; margin: -18px 0 26px; }
 .fd-link {
   background: none; border: none; padding: 0;
