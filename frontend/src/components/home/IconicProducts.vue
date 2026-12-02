@@ -30,7 +30,11 @@
           >
             <RouterLink :to="product.slug ? `/san-pham/${product.slug}` : '/cua-hang'" class="card-link">
               <!-- Ảnh hỏng/thiếu vẫn giữ khung màu sản phẩm, không vỡ layout -->
-              <div class="card-img" :style="{ background: swatch(product.color) }">
+              <!-- Có ảnh: nền trong suốt để phần thừa quanh ảnh lộ nền web -->
+              <div
+                class="card-img"
+                :style="product.image && !brokenImages[product.image] ? { background: 'transparent' } : { background: swatch(product.color) }"
+              >
                 <img
                   v-if="product.image && !brokenImages[product.image]"
                   :src="product.image"
@@ -213,7 +217,7 @@ onUnmounted(() => {
 
 .card-img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;   /* khung cố định 2:3 cho mọi sản phẩm */
   overflow: hidden;
   border-radius: 6px;
   background: #e0dbd3;
@@ -221,7 +225,7 @@ onUnmounted(() => {
 .card-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;   /* co vừa khung theo tỷ lệ gốc, không cắt */
   display: block;
   transition: transform .5s ease;
 }
@@ -294,7 +298,7 @@ onUnmounted(() => {
 
   .card-link { gap: 8px; }
   .card-img {
-    aspect-ratio: 1 / 1.75;
+    aspect-ratio: 2 / 3;
     border-radius: 0;
   }
   .card-link:hover .card-img img { transform: none; }

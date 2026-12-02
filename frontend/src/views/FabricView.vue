@@ -88,7 +88,7 @@
             :to="`/san-pham/${p.slug}`"
             class="fabric-card"
           >
-            <div class="fabric-img" :style="{ background: productGradient(p) }">
+            <div class="fabric-img" :style="productImage(p) ? null : { background: productGradient(p) }">
               <img v-if="productImage(p)" :src="productImage(p)" :alt="p.name" class="fabric-photo" />
               <div v-else class="fabric-shimmer" />
             </div>
@@ -460,7 +460,7 @@ function resetFilter() {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;   /* co vừa khung theo tỷ lệ gốc, không cắt */
 }
 
 .fabric-shimmer {

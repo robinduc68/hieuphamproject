@@ -1,5 +1,6 @@
 <template>
-  <div class="fd-page">
+  <!-- Khung ảnh: vải vuông 1:1, khăn dọc 2:3 (class fd-page--scarf) -->
+  <div class="fd-page" :class="{ 'fd-page--scarf': isScarf }">
     <div class="fd-wrapper">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -28,13 +29,13 @@
               :aria-label="`Xem ảnh ${i + 1}`"
               @click="activeImg = i"
             >
-              <span class="thumb-swatch" :style="{ background: swatchGradient(img.color_hex) }">
+              <span class="thumb-swatch" :style="isPlaceholderImg(img) ? { background: swatchGradient(img.color_hex) } : null">
                 <img v-if="!isPlaceholderImg(img)" :src="img.url" :alt="img.alt_text || product.name" class="thumb-photo" />
               </span>
             </button>
           </div>
 
-          <div class="main-img" :style="{ background: swatchGradient(images[activeImg]?.color_hex) }">
+          <div class="main-img" :style="isPlaceholderImg(images[activeImg]) ? { background: swatchGradient(images[activeImg]?.color_hex) } : null">
             <img
               v-if="!isPlaceholderImg(images[activeImg])"
               :src="images[activeImg].url"
@@ -127,7 +128,7 @@
             :to="`/san-pham/${p.slug}`"
             class="rel-card"
           >
-            <div class="rel-img" :style="{ background: swatchGradient(p.images?.[0]?.color_hex) }">
+            <div class="rel-img" :style="isPlaceholderImg(p.images?.[0]) ? { background: swatchGradient(p.images?.[0]?.color_hex) } : null">
               <img v-if="!isPlaceholderImg(p.images?.[0])" :src="p.images[0].url" :alt="p.name" class="rel-photo" />
             </div>
             <p class="rel-name">{{ p.name }}</p>
@@ -334,18 +335,24 @@ function addToCart() {
 .fd-gallery { display: flex; gap: 12px; position: sticky; top: 100px; padding: 12px 0 24px; }
 .thumb-strip { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
 .thumb-btn {
-  width: 64px; aspect-ratio: 3 / 4; padding: 0;
+  width: 64px; aspect-ratio: 1 / 1; padding: 0;
   border: 1.5px solid var(--border); background: none; cursor: pointer; overflow: hidden;
   transition: border-color var(--transition);
 }
 .thumb-btn.active { border-color: var(--brand-red); }
 .thumb-swatch { display: block; width: 100%; height: 100%; }
-.thumb-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Ảnh co vừa khung theo tỷ lệ gốc, không cắt; phần thừa trong suốt */
+.thumb-photo { width: 100%; height: 100%; object-fit: contain; display: block; }
 
 .main-img {
   flex: 1; aspect-ratio: 1 / 1; border-radius: 6px; position: relative; overflow: hidden;
 }
-.main-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.main-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* Khăn: khung dọc 2:3 cho ảnh lớn, ảnh nhỏ và sản phẩm liên quan */
+.fd-page--scarf .thumb-btn,
+.fd-page--scarf .main-img,
+.fd-page--scarf .rel-img { aspect-ratio: 2 / 3; }
 .main-shimmer {
   position: absolute; inset: 0;
   background: linear-gradient(135deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.25) 50%, rgba(255,255,255,0) 60%);
@@ -490,7 +497,7 @@ function addToCart() {
   position: relative; overflow: hidden;
   transition: transform var(--transition), box-shadow var(--transition);
 }
-.rel-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rel-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .rel-card:hover .rel-img { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
 .rel-name {
   font-family: var(--font-body); font-size: 12px; font-weight: 600;

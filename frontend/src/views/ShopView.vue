@@ -89,7 +89,7 @@
             :to="`/san-pham/${p.slug}`"
             class="product-card"
           >
-            <div class="product-img-wrap">
+            <div class="product-img-wrap" :class="{ 'has-photo': p.images && p.images.length }">
               <img
                 v-if="p.images && p.images.length"
                 :src="p.images[0].url"
@@ -412,10 +412,10 @@ function formatPrice(price) {
   cursor: pointer;
 }
 
-/* Ảnh dài hơn: aspect-ratio 3/5 */
+/* Khung cố định 2:3 cho mọi sản phẩm (danh sách lẫn vải/khăn/quần áo) */
 .product-img-wrap {
   width: 100%;
-  aspect-ratio: 3 / 5;
+  aspect-ratio: 2 / 3;
   border-radius: 10px;
   overflow: hidden;
   margin-bottom: 10px;
@@ -428,10 +428,12 @@ function formatPrice(price) {
   box-shadow: 0 8px 24px rgba(0,0,0,.12);
 }
 
+/* Có ảnh thật: nền trong suốt, ảnh co vừa khung theo tỷ lệ gốc, không cắt */
+.product-img-wrap.has-photo { background: transparent; }
 .product-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 .product-img-placeholder {
@@ -479,7 +481,7 @@ function formatPrice(price) {
 
 /* ── Skeleton ── */
 .skel-img {
-  aspect-ratio: 3 / 5;
+  aspect-ratio: 2 / 3;
   background: #e0ddd8;
   border-radius: 10px;
   margin-bottom: 10px;

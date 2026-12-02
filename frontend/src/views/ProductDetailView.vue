@@ -68,7 +68,7 @@
             >
               <div
                 class="thumb-swatch"
-                :style="{ background: swatchGradient(img.color_hex) }"
+                :style="isPlaceholderImg(img) ? { background: swatchGradient(img.color_hex) } : null"
               >
                 <img v-if="!isPlaceholderImg(img)" :src="img.url" :alt="img.alt_text || product.name" class="thumb-photo" />
               </div>
@@ -79,7 +79,8 @@
           <div class="main-img-wrap">
             <div
               class="main-img"
-              :style="{ background: swatchGradient(displayImages[activeImg]?.color_hex) }"
+              :style="isPlaceholderImg(displayImages[activeImg])
+                ? { background: swatchGradient(displayImages[activeImg]?.color_hex) } : null"
             >
               <img
                 v-if="!isPlaceholderImg(displayImages[activeImg])"
@@ -239,8 +240,8 @@
                   class="rel-slide"
                   :style="relatedItemW ? { width: relatedItemW + 'px' } : {}"
                 >
-                  <div class="rel-img">
-                    <div class="rel-swatch" :style="{ background: swatchGradient(p.images?.[0]?.color_hex ?? p.color) }">
+                  <div class="rel-img" :class="{ 'has-photo': !isPlaceholderImg(p.images?.[0]) }">
+                    <div class="rel-swatch" :style="isPlaceholderImg(p.images?.[0]) ? { background: swatchGradient(p.images?.[0]?.color_hex ?? p.color) } : null">
                       <img v-if="!isPlaceholderImg(p.images?.[0])" :src="p.images[0].url" :alt="p.name" class="rel-photo" />
                       <div v-else class="rel-img-overlay" aria-hidden="true">
                         <span class="rel-overlay-sub">{{ p.sub_category || 'ÁO DÀI' }}</span>
@@ -673,10 +674,11 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
 }
+/* Ảnh co vừa khung theo tỷ lệ gốc, không cắt; phần thừa trong suốt */
 .thumb-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -700,7 +702,7 @@ onUnmounted(() => {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   z-index: 0;
 }
 
@@ -1078,11 +1080,12 @@ onUnmounted(() => {
 }
 
 .rel-img {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   margin-bottom: 16px;
   background: var(--cream-dark);
 }
+.rel-img.has-photo { background: transparent; }
 
 .rel-swatch {
   width: 100%;
@@ -1101,7 +1104,7 @@ onUnmounted(() => {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .rel-img-overlay {
