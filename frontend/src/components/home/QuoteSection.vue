@@ -360,34 +360,37 @@ onUnmounted(() => {
 /* Làn ảnh chỉ dùng ở mobile có hiệu ứng; còn lại không tham gia layout */
 .img-lane { display: contents; }
 
-/* Cột trái - so le bậc thang */
-.col-left { align-items: flex-end; }
-.img-1 {
-  width: 215px;
-  aspect-ratio: 4 / 3;
-  margin-top: 20px;
+/* Kích thước/vị trí theo mẫu leeemb.com (đo ở màn 1920px, quy ra vw/vh):
+   ảnh nhỏ 15vw, ảnh lớn 22.5vw, ảnh lớn tràn ra ngoài mép màn hình.
+   60px = padding ngang của section → trừ đi để toạ độ tính từ mép màn hình. */
+/* Cột trái */
+.col-left { align-items: flex-start; }
+.img-1 {                                   /* trái trên: x ≈ 4vw, tràn mép trên */
+  width: 15vw;
+  aspect-ratio: 288 / 366;
+  margin-top: -5.2vw;
+  margin-left: calc(4vw - 60px);
 }
-.img-2 {
-  width: 325px;
-  aspect-ratio: 3 / 4;
-  align-self: flex-start;
-  margin-bottom: -80px;
-  margin-right: -30px;
+.img-2 {                                   /* trái dưới: tràn mép trái, đỉnh ≈ 51vh */
+  width: 22.5vw;
+  aspect-ratio: 3 / 5;
+  margin-left: calc(-5.5vw - 60px);
+  margin-bottom: calc(49vh - 56px - 37.5vw);
 }
 
-/* Cột phải - đối xứng */
-.col-right { align-items: flex-start; }
-.img-3 {
-  width: 260px;
-  aspect-ratio: 3 / 4;
-  margin-top: -80px;
+/* Cột phải */
+.col-right { align-items: flex-end; }
+.img-3 {                                   /* phải trên: tràn mép phải + mép trên */
+  width: 22.5vw;
+  aspect-ratio: 432 / 550;
+  margin-top: -11.8vw;
+  margin-right: calc(-2.4vw - 60px);
 }
-.img-4 {
-  width: 215px;
-  aspect-ratio: 3 / 4;
-  align-self: flex-end;
+.img-4 {                                   /* phải dưới: mép phải ≈ 92vw */
+  width: 15vw;
+  aspect-ratio: 288 / 350;
+  margin-right: calc(8vw - 60px);
   margin-bottom: -20px;
-  margin-left: -30px;
 }
 
 /* Cột giữa – khối chữ căn giữa dọc, lúc đầu bị GSAP đẩy lên sát mép trên */
